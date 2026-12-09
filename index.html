@@ -1,610 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>우주라이크 — UZULIKE</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #0a0a0f;
-            --bg2: #111118;
-            --bg3: #1a1a24;
-            --surface: #1e1e2a;
-            --surface2: #252534;
-            --border: rgba(255,255,255,0.07);
-            --border2: rgba(255,255,255,0.12);
-            --accent: #6B5FE4;
-            --accent2: #8B7FF4;
-            --accent-glow: rgba(107,95,228,0.25);
-            --teal: #2DD4BF;
-            --teal-dim: rgba(45,212,191,0.15);
-            --text: #f0f0f8;
-            --text2: #9898b8;
-            --text3: #5c5c7a;
-            --radius: 16px;
-            --radius-sm: 10px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Noto Sans KR', sans-serif;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.4;
-        }
-
-        .orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
-        .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(107,95,228,0.12) 0%, transparent 70%); top: -200px; left: -200px; }
-        .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(45,212,191,0.08) 0%, transparent 70%); bottom: 10%; right: -150px; }
-
-        nav {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            padding: 20px 40px;
-            display: flex; align-items: center; justify-content: space-between;
-            background: rgba(10,10,15,0.7);
-            backdrop-filter: blur(20px);
-            border-bottom: 0.5px solid var(--border);
-        }
-
-        .nav-logo { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; color: var(--text); text-decoration: none; }
-        .nav-logo span { color: var(--accent2); }
-
-        .nav-links { display: flex; gap: 32px; list-style: none; }
-        .nav-links a { font-size: 14px; color: var(--text2); text-decoration: none; transition: color 0.2s; letter-spacing: 0.3px; }
-        .nav-links a:hover { color: var(--text); }
-
-        section { position: relative; z-index: 1; }
-
-        .hero {
-            min-height: 100vh;
-            display: flex; align-items: center; justify-content: center;
-            padding: 120px 40px 80px;
-            text-align: center;
-        }
-
-        .hero-inner { max-width: 760px; }
-
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 6px 16px;
-            background: var(--surface); border: 0.5px solid var(--border2); border-radius: 999px;
-            font-size: 12px; color: var(--text2); letter-spacing: 1.5px; text-transform: uppercase;
-            margin-bottom: 32px;
-        }
-
-        .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s ease-in-out infinite; }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.8); }
-        }
-
-        .hero-company {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(48px, 8vw, 96px); font-weight: 700; line-height: 1; letter-spacing: -3px; margin-bottom: 16px;
-            background: linear-gradient(135deg, #ffffff 0%, var(--accent2) 50%, var(--teal) 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-            animation: fadeUp 0.8s ease forwards;
-        }
-
-        .hero-sub { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(18px, 3vw, 26px); color: var(--text2); margin-bottom: 48px; animation: fadeUp 0.8s 0.15s ease both; }
-        .hero-desc { font-size: 16px; color: var(--text3); max-width: 480px; margin: 0 auto 56px; animation: fadeUp 0.8s 0.3s ease both; }
-
-        .hero-cta {
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 14px 32px; background: var(--accent); color: #fff; border-radius: 999px;
-            text-decoration: none; font-size: 15px; font-weight: 500;
-            transition: transform 0.2s, box-shadow 0.2s;
-            animation: fadeUp 0.8s 0.4s ease both;
-            box-shadow: 0 0 40px var(--accent-glow);
-        }
-        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 40px var(--accent-glow); }
-
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-
-        .scroll-hint {
-            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-            display: flex; flex-direction: column; align-items: center; gap: 8px;
-            color: var(--text3); font-size: 12px; letter-spacing: 1px;
-            animation: fadeUp 1s 0.8s ease both;
-        }
-        .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--text3), transparent); animation: scrollDown 2s ease-in-out infinite; }
-
-        @keyframes scrollDown {
-            0% { transform: scaleY(0); transform-origin: top; }
-            50% { transform: scaleY(1); transform-origin: top; }
-            51% { transform: scaleY(1); transform-origin: bottom; }
-            100% { transform: scaleY(0); transform-origin: bottom; }
-        }
-
-        .app-section { padding: 120px 40px; max-width: 1100px; margin: 0 auto; }
-
-        .section-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent2); margin-bottom: 16px; font-family: 'Space Grotesk', sans-serif; }
-        .section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 20px; }
-        .section-desc { font-size: 16px; color: var(--text2); max-width: 540px; margin-bottom: 64px; line-height: 1.8; }
-
-        .app-hero-card {
-            background: var(--surface); border: 0.5px solid var(--border2); border-radius: 24px;
-            padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
-            margin-bottom: 48px; position: relative; overflow: hidden; transition: border-color 0.3s;
-        }
-        .app-hero-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent2), transparent); opacity: 0.5;
-        }
-        .app-hero-card:hover { border-color: rgba(107,95,228,0.3); }
-
-        .app-icon { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 24px; box-shadow: 0 8px 32px var(--accent-glow); overflow: hidden; flex-shrink: 0; }
-        .app-icon svg { width: 100%; height: 100%; }
-
-        .app-name { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -1px; margin-bottom: 8px; }
-        .app-tagline { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 18px; color: var(--teal); margin-bottom: 20px; }
-        .app-description { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 28px; }
-
-        .app-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag { padding: 5px 14px; background: var(--bg3); border: 0.5px solid var(--border2); border-radius: 999px; font-size: 12px; color: var(--text2); font-family: 'Space Grotesk', sans-serif; }
-        .tag.accent { background: rgba(107,95,228,0.12); border-color: rgba(107,95,228,0.3); color: var(--accent2); }
-        .tag.teal { background: rgba(45,212,191,0.1); border-color: rgba(45,212,191,0.25); color: var(--teal); }
-
-        .counselor-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-        }
-        .counselor-mini {
-            background: var(--bg3); border: 0.5px solid var(--border2); border-radius: var(--radius-sm);
-            padding: 12px; text-align: center; font-size: 13px; color: var(--text2);
-            font-family: 'Space Grotesk', sans-serif; font-weight: 500;
-            transition: all 0.2s;
-        }
-        .counselor-mini:hover { background: var(--surface2); border-color: rgba(245,163,184,0.4); transform: translateY(-2px); }
-
-        .tech-section { padding: 80px 40px 120px; max-width: 1100px; margin: 0 auto; }
-        .tech-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-        .tech-pill {
-            display: flex; align-items: center; gap: 10px;
-            padding: 10px 20px; background: var(--surface); border: 0.5px solid var(--border); border-radius: 999px;
-            font-size: 14px; color: var(--text2); font-family: 'Space Grotesk', sans-serif; transition: all 0.2s;
-        }
-        .tech-pill:hover { border-color: var(--accent2); color: var(--text); }
-        .tech-dot { width: 8px; height: 8px; border-radius: 50%; }
-
-        footer {
-            border-top: 0.5px solid var(--border); padding: 48px 40px;
-            display: flex; align-items: center; justify-content: space-between;
-            position: relative; z-index: 1;
-        }
-        .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
-        .footer-logo span { color: var(--accent2); }
-        .footer-copy { font-size: 13px; color: var(--text3); }
-
-        .lang-switcher { position: relative; }
-        .lang-btn {
-            display: flex; align-items: center; gap: 6px;
-            padding: 7px 14px; background: var(--surface); border: 0.5px solid var(--border2); border-radius: 999px;
-            font-size: 13px; color: var(--text2); cursor: pointer; font-family: 'Space Grotesk', sans-serif;
-            transition: all 0.2s; white-space: nowrap;
-        }
-        .lang-btn:hover { border-color: var(--accent2); color: var(--text); }
-        .lang-btn svg { transition: transform 0.2s; }
-        .lang-btn.open svg { transform: rotate(180deg); }
-
-        .lang-dropdown {
-            display: none; position: absolute; top: calc(100% + 8px); right: 0;
-            background: var(--surface); border: 0.5px solid var(--border2); border-radius: 12px;
-            overflow: hidden; min-width: 130px; z-index: 200; box-shadow: 0 16px 40px rgba(0,0,0,0.4);
-        }
-        .lang-dropdown.open { display: block; }
-        .lang-option {
-            display: flex; align-items: center; gap: 10px; padding: 10px 16px;
-            font-size: 13px; color: var(--text2); cursor: pointer; transition: background 0.15s;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        .lang-option:hover { background: var(--surface2); color: var(--text); }
-        .lang-option.active { color: var(--accent2); }
-
-        /* Coming Soon 배지 */
-        .coming-soon-badge {
-            position: absolute;
-            top: 20px; right: 20px;
-            font-size: 11px; font-weight: 700; letter-spacing: 1px;
-            padding: 4px 12px;
-            background: rgba(45,212,191,0.1);
-            border: 0.5px solid rgba(45,212,191,0.35);
-            color: var(--teal);
-            border-radius: 999px;
-            font-family: 'Space Grotesk', sans-serif;
-            z-index: 2;
-        }
-
-        /* 오버레이 데모 비주얼 */
-        .overlay-demo { display: flex; flex-direction: column; gap: 12px; }
-
-        .demo-region {
-            background: rgba(50,50,60,0.7);
-            border: 1px solid rgba(255,235,153,0.5);
-            border-radius: 10px;
-            padding: 18px 20px;
-            position: relative;
-        }
-        .demo-region-label {
-            position: absolute; top: -9px; left: 14px;
-            font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
-            color: rgba(255,235,153,0.7); background: var(--surface);
-            padding: 0 8px; font-family: 'Space Grotesk', sans-serif;
-        }
-        .demo-original {
-            font-size: 12px; color: rgba(255,255,255,0.3);
-            font-style: italic; margin-bottom: 10px; line-height: 1.5;
-        }
-        .demo-divider { height: 0.5px; background: rgba(255,255,255,0.12); margin-bottom: 10px; }
-        .demo-translated { font-size: 13px; color: #f0f0f8; line-height: 1.6; }
-
-        .demo-bottom {
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        }
-        .demo-lang-pair {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 7px 16px;
-            background: var(--bg3); border: 0.5px solid var(--border2); border-radius: 999px;
-            font-size: 13px; color: var(--text2); font-family: 'Space Grotesk', sans-serif;
-        }
-        .demo-arrow { color: var(--accent2); font-style: normal; }
-        .demo-hotkey {
-            display: inline-flex; align-items: center; gap: 5px;
-            font-size: 11px; color: var(--text3); font-family: 'Space Grotesk', sans-serif;
-        }
-        .kbd {
-            padding: 2px 7px; background: var(--surface2);
-            border: 0.5px solid var(--border2); border-radius: 5px;
-            font-size: 11px; color: var(--text2); font-family: 'Space Grotesk', sans-serif;
-        }
-        .demo-langs-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-        }
-        .demo-lang-chip {
-            background: var(--bg3); border: 0.5px solid var(--border); border-radius: 6px;
-            padding: 6px 4px; text-align: center;
-            font-size: 11px; color: var(--text3); font-family: 'Space Grotesk', sans-serif;
-            transition: all 0.2s;
-        }
-        .demo-lang-chip:hover { border-color: var(--border2); color: var(--text2); }
-
-        .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-
-        @media (max-width: 768px) {
-            nav { padding: 16px 20px; }
-            .nav-links { display: none; }
-            .hero { padding: 100px 24px 80px; }
-            .app-section, .tech-section { padding: 80px 24px; }
-            .app-hero-card { grid-template-columns: 1fr; padding: 32px 24px; }
-            .app-hero-card .app-visual-left { order: 0; }
-            .counselor-grid { grid-template-columns: repeat(2, 1fr); }
-            footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="우주라이크가 만드는 Apple 기기용 앱을 소개합니다. 자소분리멈춰, 영역전개, MBTI상담사.">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>우주라이크 | UZULIKE</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/language.js" defer></script>
 </head>
-<body>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+<body id="top">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./" aria-label="UZULIKE">UZULIKE<span aria-hidden="true"></span></a>
+      <div class="header-actions">
+        <a href="#app" data-copy="services">서비스</a>
+        <label class="language">
+          <span class="sr-only" data-copy="language">사이트 언어</span>
+          <select id="site-language">
+            <option value="ko" lang="ko">한국어</option>
+            <option value="en" lang="en">English</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="zh" lang="zh">简体中文</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
 
-    <nav>
-        <a href="#" class="nav-logo">우주라이크 <span>UZULIKE</span></a>
-        <ul class="nav-links">
-            <li><a href="#app" data-i18n="nav_app">앱 소개</a></li>
-            <li><a href="#tech" data-i18n="nav_tech">기술 스택</a></li>
-        </ul>
-        <div class="lang-switcher">
-            <button id="langBtn" class="lang-btn">🌐 KO <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-            <div id="langDropdown" class="lang-dropdown">
-                <div class="lang-option active" data-lang="ko">🇰🇷 한국어</div>
-                <div class="lang-option" data-lang="en">🇺🇸 English</div>
-                <div class="lang-option" data-lang="ja">🇯🇵 日本語</div>
-                <div class="lang-option" data-lang="zh">🇨🇳 中文</div>
-            </div>
-        </div>
+  <main class="shell" id="app">
+    <section class="intro" aria-labelledby="site-title">
+      <h1 id="site-title" data-copy="studio">우주라이크</h1>
+      <p data-copy="intro">Mac과 iPhone에서 자주 하는 일을 더 쉽게.</p>
+    </section>
+
+    <nav class="status-nav" aria-label="서비스 상태" data-copy-label="statusNav">
+      <a href="#development" data-copy="development">개발 중</a>
+      <a href="#live" data-copy="live">서비스 중</a>
+      <a href="#ended" data-copy="ended">서비스 종료</a>
     </nav>
 
-    <section class="hero">
-        <div class="hero-inner">
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                <span data-i18n="badge">Small studio. Big ideas.</span>
-            </div>
-            <h1 class="hero-company">우주라이크</h1>
-            <p class="hero-sub" data-i18n="hero_sub">UZULIKE · Making apps that just work.</p>
-            <p class="hero-desc" data-i18n="hero_desc">온디바이스 AI와 네이티브 Apple 기술로 일상을 더 스마트하게 만드는 앱을 만듭니다.</p>
-            <a href="#app" class="hero-cta" data-i18n="hero_cta">앱 살펴보기</a>
-            <div class="scroll-hint">
-                <div class="scroll-line"></div>
-            </div>
+    <section class="service-section" id="development" aria-labelledby="development-title">
+      <h2 class="section-title" id="development-title" data-copy="development">개발 중</h2>
+      <article class="feature" aria-labelledby="namer-title">
+        <div class="feature-copy">
+          <div class="product-id">
+            <img src="assets/jasobunri-icon.png" alt="" width="42" height="42">
+            <span lang="ko">자소분리멈춰</span>
+          </div>
+          <h3 id="namer-title" data-copy="namerTitle">한글 파일 이름,<br>깨지기 전에 한 번에.</h3>
+          <p data-copy="namerDescription">‘보고서.pdf’를 보냈는데 ‘ㅂㅗㄱㅗㅅㅓ.pdf’로 보인 적 있나요? 파일과 폴더를 골라 원본 이름만 바꾸고, 파일을 바로 공유할 수 있어요.</p>
+          <div class="rename-example">
+            <dl>
+              <dt data-copy="before">자소분리된 이름</dt>
+              <dd lang="ko">ㅂㅗㄱㅗㅅㅓ.pdf</dd>
+            </dl>
+            <span class="rename-arrow" aria-hidden="true">→</span>
+            <dl>
+              <dt data-copy="after">변경한 이름</dt>
+              <dd lang="ko">보고서.pdf</dd>
+            </dl>
+          </div>
+          <p class="platforms">iPhone, iPad, Mac</p>
         </div>
+        <figure class="feature-media">
+          <img src="assets/jasobunri-iphone.jpg" alt="자소분리된 한글 파일 이름을 미리 보고 파일 두 개를 선택한 iPhone 화면" data-copy-alt="namerImage" width="580" height="1260" fetchpriority="high">
+        </figure>
+      </article>
     </section>
 
-    <section id="app" class="app-section">
-        <div class="section-label reveal" data-i18n="sec_label_app">Our Apps</div>
-        <h2 class="section-title reveal reveal-delay-1" data-i18n="sec_title_app">Apple 생태계를 위한<br>두 가지 서비스</h2>
-        <p class="section-desc reveal reveal-delay-2" data-i18n="sec_desc_app">온디바이스 AI로 일상을 더 똑똑하고 따뜻하게 만듭니다.</p>
-
-        <!-- Secret MBTI -->
-        <div class="app-hero-card reveal reveal-delay-3">
-            <div class="app-visual app-visual-left">
-                <div class="counselor-grid">
-                    <div class="counselor-mini">🔭 지안</div>
-                    <div class="counselor-mini">🧩 도윤</div>
-                    <div class="counselor-mini">♟️ 하린</div>
-                    <div class="counselor-mini">💡 시우</div>
-                    <div class="counselor-mini">🌙 해원</div>
-                    <div class="counselor-mini">🌷 윤슬</div>
-                    <div class="counselor-mini">🌻 라온</div>
-                    <div class="counselor-mini">🎈 반디</div>
-                    <div class="counselor-mini">📚 정우</div>
-                    <div class="counselor-mini">🍀 다정</div>
-                    <div class="counselor-mini">🗂️ 태오</div>
-                    <div class="counselor-mini">🍰 소리</div>
-                    <div class="counselor-mini">🛠️ 겨울</div>
-                    <div class="counselor-mini">🎨 하나</div>
-                    <div class="counselor-mini">🔥 라이</div>
-                    <div class="counselor-mini">🎉 봄이</div>
-                </div>
-            </div>
-            <div>
-                <div class="app-icon">
-                    <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="72" height="72" rx="18" fill="url(#grad2)"/>
-                        <defs>
-                            <linearGradient id="grad2" x1="0" y1="0" x2="72" y2="72">
-                                <stop offset="0%" stop-color="#F5A3B8"/>
-                                <stop offset="100%" stop-color="#B8A3F5"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="36" cy="26" r="8" fill="white" opacity="0.9"/>
-                        <path d="M24 42c0-6.627 5.373-12 12-12s12 5.373 12 12v4H24v-4Z" fill="white" opacity="0.9"/>
-                        <path d="M20 52h32v6a2 2 0 01-2 2H22a2 2 0 01-2-2v-6Z" fill="white" opacity="0.7"/>
-                    </svg>
-                </div>
-                <h3 class="app-name" data-i18n="mbti_app_name">Secret MBTI</h3>
-                <p class="app-tagline" data-i18n="mbti_tagline">16가지 성격, 16명의 상담사</p>
-                <p class="app-description" data-i18n="mbti_desc">당신의 MBTI에 맞춘 AI 상담사와 대화하세요.<br>각 성격 유형별 고유한 말투, 상담 스타일, 음성으로 더 따뜻하고 깊이 있는 대화를 나눌 수 있습니다.<br>완전한 프라이버시 보호로 편안하게 마음을 나누세요.</p>
-                <div class="app-tags">
-                    <span class="tag accent" data-i18n="tag_16mbti">16 MBTI 상담사</span>
-                    <span class="tag teal" data-i18n="tag_tts">한국어 TTS</span>
-                    <span class="tag accent" data-i18n="tag_ondevice2">온디바이스 AI</span>
-                    <span class="tag teal" data-i18n="tag_voice">음성 입력</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- 영역전개 / SectorTranslater -->
-        <div class="app-hero-card reveal reveal-delay-3">
-            <span class="coming-soon-badge" data-i18n="st_badge">출시 예정</span>
-            <div>
-                <div class="app-icon">
-                    <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="72" height="72" rx="18" fill="url(#grad3)"/>
-                        <defs>
-                            <linearGradient id="grad3" x1="0" y1="0" x2="72" y2="72">
-                                <stop offset="0%" stop-color="#3B4FE8"/>
-                                <stop offset="100%" stop-color="#2DD4BF"/>
-                            </linearGradient>
-                        </defs>
-                        <rect x="10" y="16" width="52" height="34" rx="4" stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
-                        <rect x="18" y="24" width="22" height="14" rx="2" fill="white" opacity="0.2" stroke="white" stroke-width="1.5" stroke-dasharray="3 2"/>
-                        <path d="M44 31 L54 31" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M51 28 L54 31 L51 34" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M32 50 L36 55 L40 50" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-                        <line x1="36" y1="50" x2="36" y2="55" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-                        <line x1="28" y1="57" x2="44" y2="57" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-                    </svg>
-                </div>
-                <h3 class="app-name" data-i18n="st_app_name">영역전개</h3>
-                <p class="app-tagline" data-i18n="st_tagline">화면 어디든, 그 자리에서 번역</p>
-                <p class="app-description" data-i18n="st_desc">화면 위 어느 영역이든 드래그로 선택하면 즉시 OCR + 번역.<br>번역문이 원문 위에 자연스럽게 오버레이되어 작업 흐름을 방해하지 않습니다.<br>Xcode · PDF · 웹 어디서든, 보이는 텍스트라면 전부 번역합니다.</p>
-                <div class="app-tags">
-                    <span class="tag accent" data-i18n="st_tag_macos">macOS 전용</span>
-                    <span class="tag teal" data-i18n="st_tag_ondevice">온디바이스</span>
-                    <span class="tag accent" data-i18n="st_tag_ocr">Vision OCR</span>
-                    <span class="tag teal" data-i18n="st_tag_overlay">오버레이 번역</span>
-                </div>
-            </div>
-            <div class="app-visual">
-                <div class="overlay-demo">
-                    <div class="demo-region">
-                        <div class="demo-region-label" data-i18n="st_demo_label">선택 영역</div>
-                        <div class="demo-original">Machine learning models require large datasets for effective training and generalization.</div>
-                        <div class="demo-divider"></div>
-                        <div class="demo-translated" data-i18n="st_demo_translated">머신 러닝 모델은 효과적인 학습과 일반화를 위해 대규모 데이터셋이 필요합니다.</div>
-                    </div>
-                    <div class="demo-bottom">
-                        <div class="demo-lang-pair">
-                            <span>🇺🇸 EN</span>
-                            <em class="demo-arrow">→</em>
-                            <span>🇰🇷 KO</span>
-                        </div>
-                        <div class="demo-hotkey">
-                            <span class="kbd">⌥</span><span class="kbd">T</span>
-                            <span style="margin-left:4px;" data-i18n="st_demo_hotkey">단축키</span>
-                        </div>
-                    </div>
-                    <div class="demo-langs-grid">
-                        <div class="demo-lang-chip">EN</div>
-                        <div class="demo-lang-chip">KO</div>
-                        <div class="demo-lang-chip">JA</div>
-                        <div class="demo-lang-chip">ZH</div>
-                        <div class="demo-lang-chip">FR</div>
-                        <div class="demo-lang-chip">DE</div>
-                        <div class="demo-lang-chip">ES</div>
-                        <div class="demo-lang-chip" style="color:var(--text3);font-size:10px;">+14</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="service-section" id="live" aria-labelledby="live-title">
+      <h2 class="section-title" id="live-title" data-copy="live">서비스 중</h2>
+      <div class="service-grid">
+        <article class="service-card translate">
+          <div class="translate-sample" aria-hidden="true"><span>Translate</span><span>번역</span></div>
+          <h3 lang="ko">영역전개</h3>
+          <p data-copy="translate">화면에서 원하는 부분을 고르면 원문 위에 번역문이 나오는 Mac 앱.</p>
+          <a href="https://apps.apple.com/kr/app/id6771673405?mt=12"><span data-copy="appStore">App Store에서 보기</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="service-card mbti">
+          <div class="mbti-sample" aria-hidden="true"><span>I</span><span>N</span><span>F</span><span>P</span></div>
+          <h3 lang="ko">MBTI상담사</h3>
+          <p data-copy="mbti">16가지 성격의 AI 상담사와 대화하는 온디바이스 상담 앱.</p>
+          <a href="https://apps.apple.com/kr/app/id6764220360"><span data-copy="appStore">App Store에서 보기</span><span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </section>
 
-    <section id="tech" class="tech-section">
-        <div class="section-label reveal" data-i18n="sec_label_tech">Technology</div>
-        <h2 class="section-title reveal reveal-delay-1" data-i18n="sec_title_tech">외부 의존 없이,<br>Apple 생태계만으로.</h2>
-        <div class="tech-strip">
-            <div class="tech-pill reveal reveal-delay-2"><span class="tech-dot" style="background:#6B5FE4;"></span>SwiftUI</div>
-            <div class="tech-pill reveal reveal-delay-2"><span class="tech-dot" style="background:#8B7FF4;"></span>Apple Foundation Model</div>
-            <div class="tech-pill reveal reveal-delay-2"><span class="tech-dot" style="background:#2DD4BF;"></span>ScreenCaptureKit</div>
-            <div class="tech-pill reveal reveal-delay-2"><span class="tech-dot" style="background:#6B5FE4;"></span>Vision OCR</div>
-            <div class="tech-pill reveal reveal-delay-2"><span class="tech-dot" style="background:#2DD4BF;"></span>Translation Framework</div>
-            <div class="tech-pill reveal reveal-delay-2"><span class="tech-dot" style="background:#8B7FF4;"></span>AVSpeechSynthesizer</div>
-            <div class="tech-pill reveal reveal-delay-2"><span class="tech-dot" style="background:#6B5FE4;"></span>Swift Package Manager</div>
-        </div>
+    <section class="service-section archive" id="ended" aria-labelledby="ended-title">
+      <h2 class="section-title" id="ended-title" data-copy="ended">서비스 종료</h2>
+      <p data-copy="endedDescription">App Store 공개 배포를 종료한 앱입니다.</p>
+      <ul>
+        <li><strong>DIVIDE</strong></li>
+        <li><strong lang="ko">모모-MemoryMoment</strong></li>
+      </ul>
     </section>
 
-    <footer>
-        <div class="footer-logo">우주라이크 <span>UZULIKE</span></div>
-        <div class="footer-copy">© 2026 우주라이크 UZULIKE. All rights reserved.</div>
-    </footer>
+    <details class="tech" id="tech">
+      <summary data-copy="tech">개발 기술</summary>
+      <ul>
+        <li>SwiftUI</li>
+        <li>Apple Foundation Models</li>
+        <li>ScreenCaptureKit</li>
+        <li>Vision OCR</li>
+        <li>Translation Framework</li>
+        <li>AVSpeechSynthesizer</li>
+        <li>Swift Package Manager</li>
+      </ul>
+    </details>
+  </main>
 
-    <script>
-        const i18n = {
-            ko: {
-                nav_app: '앱 소개', nav_tech: '기술 스택',
-                badge: 'Small studio. Big ideas.',
-                hero_sub: 'UZULIKE · Making apps that just work.',
-                hero_desc: '온디바이스 AI와 네이티브 Apple 기술로 일상을 더 스마트하게 만드는 앱을 만듭니다.',
-                hero_cta: '앱 살펴보기',
-                sec_label_app: 'Our Apps',
-                sec_title_app: 'Apple 생태계를 위한<br>두 가지 서비스',
-                sec_desc_app: '온디바이스 AI로 일상을 더 똑똑하고 따뜻하게 만듭니다.',
-                mbti_app_name: 'Secret MBTI',
-                mbti_tagline: '16가지 성격, 16명의 상담사',
-                mbti_desc: '당신의 MBTI에 맞춘 AI 상담사와 대화하세요.<br>각 성격 유형별 고유한 말투, 상담 스타일, 음성으로 더 따뜻하고 깊이 있는 대화를 나눌 수 있습니다.<br>완전한 프라이버시 보호로 편안하게 마음을 나누세요.',
-                tag_16mbti: '16 MBTI 상담사', tag_tts: '한국어 TTS', tag_ondevice2: '온디바이스 AI', tag_voice: '음성 입력',
-                st_badge: '출시 예정',
-                st_app_name: '영역전개',
-                st_tagline: '화면 어디든, 그 자리에서 번역',
-                st_desc: '화면 위 어느 영역이든 드래그로 선택하면 즉시 OCR + 번역.<br>번역문이 원문 위에 자연스럽게 오버레이되어 작업 흐름을 방해하지 않습니다.<br>Xcode · PDF · 웹 어디서든, 보이는 텍스트라면 전부 번역합니다.',
-                st_tag_macos: 'macOS 전용', st_tag_ondevice: '온디바이스', st_tag_ocr: 'Vision OCR', st_tag_overlay: '오버레이 번역',
-                st_demo_label: '선택 영역',
-                st_demo_translated: '머신 러닝 모델은 효과적인 학습과 일반화를 위해 대규모 데이터셋이 필요합니다.',
-                st_demo_hotkey: '단축키',
-                sec_label_tech: 'Technology',
-                sec_title_tech: '외부 의존 없이,<br>Apple 생태계만으로.',
-            },
-            en: {
-                nav_app: 'Apps', nav_tech: 'Tech Stack',
-                badge: 'Small studio. Big ideas.',
-                hero_sub: 'UZULIKE · Making apps that just work.',
-                hero_desc: 'We build apps that make everyday life smarter using on-device AI and native Apple technologies.',
-                hero_cta: 'Explore the Apps',
-                sec_label_app: 'Our Apps',
-                sec_title_app: 'Two Services for the<br>Apple Ecosystem',
-                sec_desc_app: 'Making everyday life smarter and warmer with on-device AI.',
-                mbti_app_name: 'Secret MBTI',
-                mbti_tagline: '16 Personalities, 16 Counselors',
-                mbti_desc: 'Talk with an AI counselor tailored to your MBTI type.<br>Each personality has its own unique speech style, counseling approach, and voice for deeper, warmer conversations.<br>Complete privacy protection for comfortable sharing.',
-                tag_16mbti: '16 MBTI Counselors', tag_tts: 'Korean TTS', tag_ondevice2: 'On-Device AI', tag_voice: 'Voice Input',
-                st_badge: 'Coming Soon',
-                st_app_name: 'SectorTranslater',
-                st_tagline: 'Translate anything on screen, right where it is',
-                st_desc: 'Drag to select any region on screen — instant OCR and translation.<br>The result overlays directly on the original, keeping your workflow uninterrupted.<br>Works anywhere: Xcode, PDFs, browsers. If you can see it, you can translate it.',
-                st_tag_macos: 'macOS Only', st_tag_ondevice: 'On-Device', st_tag_ocr: 'Vision OCR', st_tag_overlay: 'Overlay Translation',
-                st_demo_label: 'Selected Region',
-                st_demo_translated: 'Machine learning models require large datasets for effective training and generalization.',
-                st_demo_hotkey: 'Hotkey',
-                sec_label_tech: 'Technology',
-                sec_title_tech: 'Zero dependencies.<br>Pure Apple ecosystem.',
-            },
-            ja: {
-                nav_app: 'アプリ紹介', nav_tech: '技術スタック',
-                badge: 'Small studio. Big ideas.',
-                hero_sub: 'UZULIKE · Making apps that just work.',
-                hero_desc: 'オンデバイスAIとネイティブApple技術で、日常をスマートにするアプリを作っています。',
-                hero_cta: 'アプリを見る',
-                sec_label_app: 'Our Apps',
-                sec_title_app: 'Appleエコシステムのための<br>2つのサービス',
-                sec_desc_app: 'オンデバイスAIで日常をより賢く、温かくします。',
-                mbti_app_name: 'Secret MBTI',
-                mbti_tagline: '16の性格、16人のカウンセラー',
-                mbti_desc: 'あなたのMBTIに合わせたAIカウンセラーと会話してください。<br>各性格タイプごとに独自の話し方、カウンセリングスタイル、音声を持つより深く温かい会話ができます。<br>完全なプライバシー保護で安心して心を共有できます。',
-                tag_16mbti: '16MBTIカウンセラー', tag_tts: '日本語TTS', tag_ondevice2: 'オンデバイスAI', tag_voice: '音声入力',
-                st_badge: 'Coming Soon',
-                st_app_name: '영역전개',
-                st_tagline: '画面のどこでも、その場で翻訳',
-                st_desc: '画面上のどこでもドラッグで選択すれば、即座にOCR＋翻訳。<br>翻訳結果が原文の上にオーバーレイ表示され、作業の流れを妨げません。<br>Xcode・PDF・Webどこでも、見えるテキストならすべて翻訳できます。',
-                st_tag_macos: 'macOS専用', st_tag_ondevice: 'オンデバイス', st_tag_ocr: 'Vision OCR', st_tag_overlay: 'オーバーレイ翻訳',
-                st_demo_label: '選択領域',
-                st_demo_translated: '機械学習モデルは、効果的な学習と汎化のために大規模なデータセットが必要です。',
-                st_demo_hotkey: 'ショートカット',
-                sec_label_tech: 'Technology',
-                sec_title_tech: '外部依存ゼロ。<br>Appleエコシステムのみ。',
-            },
-            zh: {
-                nav_app: '应用介绍', nav_tech: '技术栈',
-                badge: 'Small studio. Big ideas.',
-                hero_sub: 'UZULIKE · Making apps that just work.',
-                hero_desc: '利用设备端AI和原生Apple技术，打造让日常生活更智能的应用程序。',
-                hero_cta: '探索应用',
-                sec_label_app: 'Our Apps',
-                sec_title_app: 'Apple生态系统的<br>两个服务',
-                sec_desc_app: '通过设备端AI让日常生活更聪慧、更温暖。',
-                mbti_app_name: 'Secret MBTI',
-                mbti_tagline: '16种性格，16位心理咨询师',
-                mbti_desc: '与根据您的MBTI类型定制的AI咨询师交谈。<br>每种性格都拥有独特的讲话方式、咨询风格和语音，可以进行更深层、更温暖的对话。<br>完全的隐私保护，安心分享内心。',
-                tag_16mbti: '16个MBTI咨询师', tag_tts: '中文TTS', tag_ondevice2: '设备端AI', tag_voice: '语音输入',
-                st_badge: '即将上线',
-                st_app_name: '영역전개',
-                st_tagline: '屏幕任意区域，即时翻译',
-                st_desc: '拖动选择屏幕上的任意区域，立即进行OCR+翻译。<br>翻译结果直接叠加在原文上方，不影响工作流程。<br>无论是Xcode、PDF还是浏览器，可见的文字均可翻译。',
-                st_tag_macos: '仅限macOS', st_tag_ondevice: '设备端处理', st_tag_ocr: 'Vision OCR', st_tag_overlay: '叠加翻译',
-                st_demo_label: '选择区域',
-                st_demo_translated: '机器学习模型需要大规模数据集才能进行有效的训练和泛化。',
-                st_demo_hotkey: '快捷键',
-                sec_label_tech: 'Technology',
-                sec_title_tech: '零外部依赖。<br>纯Apple生态系统。',
-            }
-        };
-
-        const langFlags = { ko: '🇰🇷 KO', en: '🇺🇸 EN', ja: '🇯🇵 JA', zh: '🇨🇳 ZH' };
-        let currentLang = 'ko';
-
-        function applyLang(lang) {
-            const t = i18n[lang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.dataset.i18n;
-                if (t[key] !== undefined) el.innerHTML = t[key];
-            });
-            document.getElementById('langBtn').innerHTML = langFlags[lang] + ' <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-            document.querySelectorAll('.lang-option').forEach(o => o.classList.toggle('active', o.dataset.lang === lang));
-            currentLang = lang;
-        }
-
-        const btn = document.getElementById('langBtn');
-        const dropdown = document.getElementById('langDropdown');
-
-        btn.addEventListener('click', e => { e.stopPropagation(); btn.classList.toggle('open'); dropdown.classList.toggle('open'); });
-        document.addEventListener('click', () => { btn.classList.remove('open'); dropdown.classList.remove('open'); });
-        document.querySelectorAll('.lang-option').forEach(opt => {
-            opt.addEventListener('click', () => { applyLang(opt.dataset.lang); btn.classList.remove('open'); dropdown.classList.remove('open'); });
-        });
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© 2026 UZULIKE</span>
+      <a href="jasobunri/privacy.html" data-copy="privacy">자소분리멈춰 개인정보 처리방침</a>
+    </div>
+  </footer>
 </body>
 </html>
