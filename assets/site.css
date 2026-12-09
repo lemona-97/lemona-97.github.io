@@ -63,6 +63,10 @@ button, select { font: inherit; }
 .translate-sample span:last-child { background: #e9f2eb; color: #1b624d; }
 .mbti-sample span { background: #f5eaf2; color: #76486b; }
 
+:is(:lang(ja), :lang(zh)) .feature h3,
+:is(:lang(ja), :lang(zh)) .feature-copy > p,
+:is(:lang(ja), :lang(zh)) .service-card p { word-break: normal; }
+
 .archive > p { margin: -5px 0 15px; color: var(--subtle); font-size: 14px; }
 .archive ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .archive li { border-bottom: 1px solid var(--line); padding-block: 11px; font-size: 15px; }
