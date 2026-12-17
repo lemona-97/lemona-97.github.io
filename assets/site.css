@@ -47,7 +47,12 @@ button, select { font: inherit; }
 .rename-example dd { margin: 0; font-size: 16px; font-weight: 750; white-space: nowrap; }
 .rename-example dl:first-child dd { color: #773e35; }
 .rename-arrow { color: var(--green); font-size: 19px; }
-.platforms { margin: 16px 0 0; color: #345847; font-size: 13px; font-weight: 650; }
+.platforms { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; color: var(--subtle); font-size: 14px; font-weight: 650; }
+.platforms span:first-child { color: var(--green); font-weight: 750; }
+.feature-action { margin-top: 22px; }
+.feature-action a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; background: var(--green); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; border-radius: 9px; }
+.feature-action a:hover { background: #164c3c; }
+.feature + .service-grid { margin-top: 15px; }
 .feature-media { width: min(245px, 100%); margin: 0 auto; }
 .feature-media img { width: 100%; height: auto; border: 5px solid #222722; border-radius: clamp(20px, 3vw, 33px); box-shadow: 0 12px 25px #223f3526; }
 

@@ -36,19 +36,22 @@
     </section>
 
     <nav class="status-nav" aria-label="서비스 상태" data-copy-label="statusNav">
-      <a href="#development" data-copy="development">개발 중</a>
       <a href="#live" data-copy="live">서비스 중</a>
       <a href="#ended" data-copy="ended">서비스 종료</a>
     </nav>
 
-    <section class="service-section" id="development" aria-labelledby="development-title">
-      <h2 class="section-title" id="development-title" data-copy="development">개발 중</h2>
-      <article class="feature" aria-labelledby="namer-title">
+    <section class="service-section" id="live" aria-labelledby="live-title">
+      <h2 class="section-title" id="live-title" data-copy="live">서비스 중</h2>
+      <article class="feature" id="jasobunri" aria-labelledby="namer-title">
         <div class="feature-copy">
           <div class="product-id">
             <img src="assets/jasobunri-icon.png" alt="" width="42" height="42">
             <span lang="ko">자소분리멈춰</span>
           </div>
+          <p class="platforms">
+            <span data-copy="namerIOS">iOS 출시</span>
+            <span id="development" data-copy="namerMacOS">macOS 준비 중</span>
+          </p>
           <h3 id="namer-title" data-copy="namerTitle">한글 파일 이름,<br>깨지기 전에 한 번에.</h3>
           <p data-copy="namerDescription">‘보고서.pdf’를 보냈는데 ‘ㅂㅗㄱㅗㅅㅓ.pdf’로 보인 적 있나요? 파일과 폴더를 골라 원본 이름만 바꾸고, 파일을 바로 공유할 수 있어요.</p>
           <div class="rename-example">
@@ -62,16 +65,14 @@
               <dd lang="ko">보고서.pdf</dd>
             </dl>
           </div>
-          <p class="platforms">iPhone, iPad, Mac</p>
+          <div class="feature-action">
+            <a href="https://apps.apple.com/kr/app/자소분리멈춰/id6844334087"><span data-copy="namerStore">iOS 앱 다운로드</span><span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <figure class="feature-media">
           <img src="assets/jasobunri-iphone.jpg" alt="자소분리된 한글 파일 이름을 미리 보고 파일 두 개를 선택한 iPhone 화면" data-copy-alt="namerImage" width="580" height="1260" fetchpriority="high">
         </figure>
       </article>
-    </section>
-
-    <section class="service-section" id="live" aria-labelledby="live-title">
-      <h2 class="section-title" id="live-title" data-copy="live">서비스 중</h2>
       <div class="service-grid">
         <article class="service-card translate">
           <div class="translate-sample" aria-hidden="true"><span>Translate</span><span>번역</span></div>
